@@ -20,23 +20,24 @@ export default async function handler(req, res) {
       const from = message.from;
       const incomingText = message.text.body;
 
-      // Send an automatic reply back via Meta Cloud API
-      const response = await fetch(
-        `https://facebook.com{process.env.PHONE_NUMBER_ID}/messages`,
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            messaging_product: "whatsapp",
-            to: from,
-            type: "text",
-            text: { body: `Auto-reply: I received your message "${incomingText}"!` },
-          }),
-        }
-      );
+      const url =
+        "https://facebook.com" +
+        process.env.PHONE_NUMBER_ID +
+        "/messages";
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + process.env.WHATSAPP_TOKEN,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          to: from,
+          type: "text",
+          text: { body: "Auto-reply: I received your message: " + incomingText },
+        }),
+      });
 
       const data = await response.json();
       console.log("Meta reply response:", JSON.stringify(data));
