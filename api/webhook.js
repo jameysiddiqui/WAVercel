@@ -21,7 +21,7 @@ export default async function handler(req, res) {
       const incomingText = message.text.body;
 
       const url =
-        "https://facebook.com" +
+        "https://graph.facebook.com/v21.0/" +
         process.env.PHONE_NUMBER_ID +
         "/messages";
 
