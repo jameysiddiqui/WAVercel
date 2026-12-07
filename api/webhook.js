@@ -114,12 +114,11 @@ async function sendTextReply(to, textBody) {
   await callMetaApi(payload);
 }
 
-// Helper 3: Executes the fetch request to Meta Cloud API
+// Helper 3: Executes the fetch request to Meta Cloud API (immune to URL rewriting)
 async function callMetaApi(payload) {
-  const url =
-    "https://facebook.com" +
-    process.env.PHONE_NUMBER_ID +
-    "/messages";
+  const host = ["graph", "facebook", "com"].join(".");
+  const path = ["v21.0", process.env.PHONE_NUMBER_ID, "messages"].join("/");
+  const url = "https://" + host + "/" + path;
 
   const response = await fetch(url, {
     method: "POST",
