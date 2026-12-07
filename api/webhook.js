@@ -77,21 +77,21 @@ async function sendMainMenu(to) {
             type: "reply",
             reply: {
               id: "btn_book",
-              title: "Book Service", // Max 20 characters
+              title: "Book Service",
             },
           },
           {
             type: "reply",
             reply: {
               id: "btn_status",
-              title: "Check Status", // Max 20 characters
+              title: "Check Status",
             },
           },
           {
             type: "reply",
             reply: {
               id: "btn_support",
-              title: "Help & Support", // Max 20 characters
+              title: "Help & Support",
             },
           },
         ],
@@ -117,7 +117,6 @@ async function sendTextReply(to, textBody) {
 // Helper 3: Executes the fetch request to Meta Cloud API
 async function callMetaApi(payload) {
   const url =
-    "https://graph." +
     "https://facebook.com" +
     process.env.PHONE_NUMBER_ID +
     "/messages";
